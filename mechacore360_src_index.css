@@ -1,0 +1,95 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-void: #030508;
+  --bg-base: #070b10;
+  --bg-panel: #0b1018;
+  --bg-card: #0f1520;
+  --bg-hover: #141c28;
+  --accent-cyan: #00d4ff;
+  --accent-orange: #ff6b1a;
+  --accent-green: #00ff88;
+  --accent-yellow: #ffd700;
+  --accent-red: #ff3355;
+  --accent-purple: #bd00ff;
+  --accent-dim: #1a4a5a;
+  --text-primary: #e8f4f8;
+  --text-secondary: #7a9ab0;
+  --text-muted: #3a5568;
+  --border-dim: #1a2a38;
+  --border-bright: #00d4ff33;
+  --grid-line: #0d1a24;
+  --font-hud: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--accent-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+.glow-cyan { text-shadow: 0 0 20px var(--accent-cyan), 0 0 40px rgba(0,212,255,0.3); }
+.glow-orange { text-shadow: 0 0 20px var(--accent-orange); }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes pulse-border {
+  0%, 100% { border-color: var(--border-bright); box-shadow: 0 0 10px rgba(0,212,255,0.1); }
+  50% { border-color: var(--accent-cyan); box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-in { animation: fadeSlideUp 0.4s ease forwards; }
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+input, select, textarea {
+  font-family: var(--font-hud);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.katex { color: var(--accent-cyan) !important; font-size: 1.1em; }
+
+/* Scrollable sidebar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-dim) transparent;
+}

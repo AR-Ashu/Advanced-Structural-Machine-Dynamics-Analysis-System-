@@ -1,0 +1,117 @@
+.report-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 60vh; gap: 14px; text-align: center;
+}
+.re-icon { font-size: 48px; opacity: 0.15; }
+.re-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 4px; color: var(--text-secondary); }
+.re-sub { font-family: var(--font-hud); font-size: 10px; letter-spacing: 1px; color: var(--text-muted); max-width: 340px; line-height: 1.8; }
+
+.report-view { max-width: 1000px; position: relative; }
+
+.rv-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px; gap: 16px;
+}
+.rv-title {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 800;
+  letter-spacing: 2px; color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.rv-meta {
+  font-family: var(--font-hud);
+  font-size: 9px; letter-spacing: 1px;
+  color: var(--text-muted);
+}
+.rv-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.rv-btn-csv, .rv-btn-print {
+  font-family: var(--font-display);
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  padding: 9px 18px; cursor: pointer;
+  transition: all 0.15s;
+}
+.rv-btn-csv {
+  background: transparent;
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+}
+.rv-btn-csv:hover { background: rgba(0,255,136,0.1); box-shadow: 0 0 12px rgba(0,255,136,0.2); }
+.rv-btn-print {
+  background: var(--accent-cyan);
+  border: none; color: var(--bg-void);
+}
+.rv-btn-print:hover { filter: brightness(1.2); }
+
+.rv-watermark {
+  position: absolute; top: 0; right: 0;
+  font-family: var(--font-display);
+  font-size: 60px; font-weight: 900;
+  color: rgba(0,212,255,0.03);
+  pointer-events: none; letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+.rv-summary { margin-bottom: 28px; }
+.rv-summary-title {
+  font-family: var(--font-display); font-size: 10px; font-weight: 700;
+  letter-spacing: 4px; color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.rv-summary-title::after { content: ''; flex: 1; height: 1px; background: var(--border-dim); }
+.rv-summary-grid { display: flex; gap: 12px; }
+.rv-sum-card {
+  background: var(--bg-card); border: 1px solid var(--border-dim);
+  padding: 16px 24px;
+}
+.rv-sum-card span { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--accent-cyan); }
+.rv-sum-card label { font-family: var(--font-hud); font-size: 8px; letter-spacing: 2px; color: var(--text-muted); }
+
+.rv-module-block { margin-bottom: 24px; }
+.rv-mod-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  border-left: 3px solid var(--accent-cyan);
+  margin-bottom: 0;
+}
+.rv-mod-num { font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--accent-cyan); }
+.rv-mod-name { font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text-primary); }
+
+.rv-results-table { background: var(--bg-card); border: 1px solid var(--border-dim); border-top: none; }
+.rv-table-head {
+  display: grid; grid-template-columns: 1.5fr 2fr 1fr 80px;
+  padding: 7px 16px;
+  font-family: var(--font-hud); font-size: 8px; letter-spacing: 3px;
+  color: var(--text-muted); background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-dim);
+}
+.rv-table-row {
+  display: grid; grid-template-columns: 1.5fr 2fr 1fr 80px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border-dim);
+}
+.rv-table-row:last-child { border-bottom: none; }
+.rv-t-formula { font-family: var(--font-hud); font-size: 10px; color: var(--text-secondary); }
+.rv-t-inputs { font-family: var(--font-hud); font-size: 9px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-t-result { font-family: var(--font-hud); font-size: 11px; color: var(--accent-cyan); }
+.rv-t-unit { font-family: var(--font-hud); font-size: 9px; color: var(--text-muted); }
+
+.rv-footer {
+  margin-top: 32px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-dim);
+  font-family: var(--font-hud); font-size: 8px; letter-spacing: 2px;
+  color: var(--text-muted); text-align: center;
+}
+
+@media print {
+  .rv-actions { display: none; }
+  .app-shell { height: auto; }
+  .sidebar, .topbar { display: none; }
+  .content-area { overflow: visible; }
+  .rv-watermark { opacity: 0.05; }
+}
